@@ -57,8 +57,7 @@ export default function BookingBand({ title = "See you after work.", text = "Wee
           <span
             key={i}
             data-letter
-            /* taste-skill-ignore: a real photo shows through the letter on hover, not a gradient */
-            className="block bg-cover bg-center bg-clip-text text-foreground transition-colors duration-300 [-webkit-background-clip:text] hover:text-transparent active:text-transparent"
+            className="block bg-cover bg-center bg-clip-text text-foreground transition-colors duration-300 [-webkit-background-clip:text] hover:text-transparent active:text-transparent" /* taste-skill-ignore: a real photo shows through the letter on hover, not a gradient */
             style={{ backgroundImage: `url(${PICS[i]})` }}
           >
             {c}
