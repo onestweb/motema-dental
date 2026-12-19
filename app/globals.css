@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Dr BA Motema Inc. Brand source: the M of two green uprights and an orange chevron. Reitz-green (#2F7D4F) becomes --brand, sunset-orange (#E5822B) --accent, sand (#EFE4D2) the surface, rust and ink for evening. Hard, square blocks. */
+:root {
+  --on-dark: #f0a35a; /* the light accent used on dark grounds */
+  --brand: #2f7d4f;
+  --accent: #e5822b;
+  --brand-hover: #26663f;
+  --brand-light: #e6f1ea;
+  --accent-hover: #cc6f1c;
+  --accent-light: #fbe9d8;
+  --background: #fbf7f0;
+  --foreground: #1d2420;
+  --surface: #efe4d2;
+  --surface-hover: #e6d8c1;
+  --white: #ffffff;
+  --muted: #5b5a50;
+  --border: #e2d5bf;
+  --border-strong: #cdbb9c;
+  --header-background: #1d2420;
+  --header-foreground: #fbf7f0;
+  --focus-ring: #2f7d4f;
+  --shape-control: 0px;
+  --shape-card: 0px;
+  --shape-media: 0px;
+  --container: 96rem;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --motion-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --hero-shade: color-mix(in oklch, #1d2420 55%, transparent);
+  --wa-bg: #e5822b;
+  --wa-fg: #1d2420;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-light: var(--brand-light);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --color-white: var(--white);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-header-background: var(--header-background);
+  --color-header-foreground: var(--header-foreground);
+  --color-focus-ring: var(--focus-ring);
+  --radius-control: var(--shape-control);
+  --radius-card: var(--shape-card);
+  --radius-media: var(--shape-media);
+  --ease-site: var(--motion-ease);
+  --font-sans: var(--font-body-face);
+  --font-head: var(--font-heading-face);
+  --font-body: var(--font-body-face);
+}
+
+@layer base {
+  html { font-family: var(--font-body-face), sans-serif; scroll-behavior: auto; }
+  body { background: var(--background); color: var(--foreground); font-size: 17px; line-height: 1.6; }
+  h1, h2, h3, h4 { font-family: var(--font-heading-face), sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--accent); color: var(--foreground); }
+  input, select, textarea { font-size: 16px; }
+}
+
+@layer utilities {
+  .f-head { font-family: var(--font-heading-face), sans-serif; }
+  .f-body { font-family: var(--font-body-face), sans-serif; }
+  .wrap { margin-inline: auto; max-width: var(--container); padding-inline: var(--gutter); }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+/* WhatsApp / assistant launcher breathing, off under reduced motion */
+@keyframes wa-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.wa-breathe { animation: wa-breathe 3.2s var(--motion-ease) infinite; }
+/* chat typing dots: a soft fade while an answer is coming, never a bounce */
+@keyframes typing { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes curtain-fail { to { visibility: hidden; } }
+.curtain { animation: curtain-fail 0s 5s forwards; }

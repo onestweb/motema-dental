@@ -1,0 +1,82 @@
+"use client";
+
+/* ==================================================================
+   02 THE PRACTICE: A DAY AT MOTEMA
+   ------------------------------------------------------------------
+   <Practice />  id="practice"
+
+   The colour of the day. As you scroll through this section the whole
+   background moves through the hours, from morning sand to afternoon
+   orange to evening rust to night ink, while four huge times hold the
+   middle of the screen in turn: 8 AM, 1 PM, 5 PM, 8 PM, each with the
+   kind of patient who comes then. The point is the practice's real
+   difference: it is open when people are free.
+   Client references: kopp "Section transitions" (a section can change
+   the whole field colour) and "Scroll animations".
+
+   TO CONFIRM: exact weekday and weekend hours. Google lists the
+   practice as open until 8 PM and on weekends.
+
+   Sections in this file:
+     1. CONTENT
+     2. SECTION
+   ================================================================== */
+
+import { useRef } from "react";
+import Button from "@/components/buttons/Button";
+import { gsap, useGsap } from "@/components/ui/motion/motion";
+
+/* ==================================================================
+   1. CONTENT
+   ================================================================== */
+const TITLE = "A dentist that keeps your hours";
+const HOURS = [
+  { time: "8 AM", line: "Before work, a quick check-up.", bg: "#efe4d2", fg: "#1d2420" },
+  { time: "1 PM", line: "A filling in your lunch hour.", bg: "#e5822b", fg: "#1d2420" },
+  { time: "5 PM", line: "Straight from work, still in your uniform.", bg: "#8a3b23", fg: "#fbf7f0" },
+  { time: "8 PM", line: "Last patient of the day. We're still here.", bg: "#1d2420", fg: "#fbf7f0" },
+];
+const TEXT = "Dr BA Motema Inc is a general dental practice at 10 Constantia Street in Reitzpark. We open early, close late on weekdays and keep the door open on weekends, so families and shift workers don't have to take a day off to see a dentist.";
+
+/* ==================================================================
+   2. SECTION
+   ================================================================== */
+export default function Practice() {
+  const ref = useRef<HTMLElement | null>(null);
+
+  useGsap(ref, (root) => {
+    // One scrubbed timeline walks the whole section through the hours
+    const hours = gsap.utils.toArray<HTMLElement>("[data-hour]", root);
+    const tl = gsap.timeline({ scrollTrigger: { trigger: root.querySelector("ol"), start: "top 70%", end: "bottom bottom", scrub: 0.5 } });
+    hours.forEach((h, i) => tl.to(root, { backgroundColor: h.dataset.bg, color: h.dataset.fg, ease: "none", duration: 1 }, i));
+    hours.forEach((h) => gsap.from(h.querySelector("[data-time]"), { yPercent: 40, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 70%", once: true } }));
+  });
+
+  return (
+    <section ref={ref} id="practice" aria-labelledby="practice-h" className="bg-[#fbf7f0] pt-[clamp(5rem,10vw,8rem)] text-foreground">
+      <div className="wrap grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <h2 id="practice-h" className="f-head text-[clamp(2.6rem,6vw,5.6rem)] font-black uppercase leading-[0.9] tracking-[-0.03em]">
+          {TITLE}
+        </h2>
+        <div>
+          <p className="max-w-lg text-[18px] leading-[1.6]">{TEXT}</p>
+          <div className="mt-8">
+            <Button href="/treatments" variant="ghost">
+              Treatments
+            </Button>
+          </div>
+        </div>
+      </div>
+      <ol className="mt-[clamp(4rem,8vw,6rem)]">
+        {HOURS.map((h) => (
+          <li key={h.time} data-hour data-bg={h.bg} data-fg={h.fg} className="wrap flex min-h-[75svh] flex-col justify-center">
+            <p data-time className="f-head text-[clamp(6rem,24vw,22rem)] font-black leading-[0.8] tracking-[-0.06em]">
+              {h.time}
+            </p>
+            <p className="mt-6 max-w-md text-[clamp(1.3rem,2.2vw,1.8rem)] font-semibold leading-[1.3]">{h.line}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
