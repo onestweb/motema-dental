@@ -17,6 +17,10 @@
    TO CONFIRM: exact weekday and weekend hours. Google lists the
    practice as open until 8 PM and on weekends.
 
+   The intro lights up word by word as it scrolls, and at 8 PM the
+   stars come out: a field of twinkling dots that brighten where the
+   pointer passes (after Framer "Dot Grid Background").
+
    Sections in this file:
      1. CONTENT
      2. SECTION
@@ -24,6 +28,8 @@
 
 import { useRef } from "react";
 import Button from "@/components/buttons/Button";
+import DotField from "@/components/fx/DotField";
+import ScrollWords from "@/components/fx/ScrollWords";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 
 /* ==================================================================
@@ -59,7 +65,7 @@ export default function Practice() {
           {TITLE}
         </h2>
         <div>
-          <p className="max-w-lg text-[18px] leading-[1.6]">{TEXT}</p>
+          <ScrollWords text={TEXT} className="max-w-lg text-[19px] leading-[1.6]" />
           <div className="mt-8">
             <Button href="/care" variant="ghost">
               Treatments
@@ -68,12 +74,13 @@ export default function Practice() {
         </div>
       </div>
       <ol className="mt-[clamp(4rem,8vw,6rem)]">
-        {HOURS.map((h) => (
-          <li key={h.time} data-hour data-bg={h.bg} data-fg={h.fg} className="wrap flex min-h-[75svh] flex-col justify-center">
-            <p data-time className="f-head text-[clamp(6rem,24vw,22rem)] font-black leading-[0.8] tracking-[-0.06em]">
+        {HOURS.map((h, i) => (
+          <li key={h.time} data-hour data-bg={h.bg} data-fg={h.fg} className="wrap relative flex min-h-[75svh] flex-col justify-center">
+            {i === HOURS.length - 1 && <DotField twinkle className="absolute inset-0 size-full" color="#fbf7f0" gap={34} size={1.1} reach={140} />}
+            <p data-time className="relative f-head text-[clamp(6rem,24vw,22rem)] font-black leading-[0.8] tracking-[-0.06em]">
               {h.time}
             </p>
-            <p className="mt-6 max-w-md text-[clamp(1.3rem,2.2vw,1.8rem)] font-semibold leading-[1.3]">{h.line}</p>
+            <p className="relative mt-6 max-w-md text-[clamp(1.3rem,2.2vw,1.8rem)] font-semibold leading-[1.3]">{h.line}</p>
           </li>
         ))}
       </ol>
