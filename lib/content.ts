@@ -1,7 +1,7 @@
 /* ==================================================================
    CONTENT (treatments, questions and visit steps)
    ------------------------------------------------------------------
-   Shared by the home page, the treatments page, the contact page and
+   Shared by the home page, the treatments page, the Tonight page and
    the assistant, so a treatment or an answer only changes here.
 
    TO CONFIRM: the practice has not published its treatment list.
@@ -52,7 +52,7 @@ export const VISIT_STEPS = [
 ];
 
 export const HOME_FAQ = [
-  { q: "How do I book an appointment?", a: "Call the practice on " + SITE.phone.display + ", send a request on the contact page, or message us on WhatsApp." },
+  { q: "How do I book an appointment?", a: "Call the practice on " + SITE.phone.display + ", send a request on the Tonight page, or message us on WhatsApp." },
   { q: "Where is the practice?", a: `${SITE.addressLine}. ${SITE.landmark}.` },
   { q: "What are your hours?", a: HOURS_LINE + " Closed on public holidays." },
   { q: "Which treatments do you offer?", a: "Check-ups, cleaning, fillings, extractions, root canals, crowns and bridges, dentures, whitening and children's dentistry. See the treatments page for each one." },

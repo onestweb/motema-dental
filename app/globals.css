@@ -86,3 +86,6 @@
 
 @keyframes curtain-fail { to { visibility: hidden; } }
 .curtain { animation: curtain-fail 0s 5s forwards; }
+
+/* answers and panels that swap in place: a short rise, nothing more */
+@keyframes ask-in { from { opacity: 0; transform: translateY(14px); } }

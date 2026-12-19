@@ -28,13 +28,13 @@ import { TREATMENTS } from "@/lib/content";
    ================================================================== */
 const TITLE = "What we treat";
 const ROWS = [
-  { id: "check-up", src: "/photos/dentist-patient-light-sm.jpg" },
-  { id: "cleaning", src: "/photos/hygienist-explaining-sm.jpg" },
-  { id: "fillings", src: "/photos/dentist-loupes-sm.jpg" },
-  { id: "extractions", src: "/photos/patient-chair-view-sm.jpg" },
-  { id: "root-canal", src: "/photos/microscope-treatment-sm.jpg" },
-  { id: "dentures", src: "/photos/two-dentists-scan-sm.jpg" },
-  { id: "children", src: "/photos/smile-photo-sm.jpg" },
+  { id: "check-up", src: "/photos/close-sm.jpg" },
+  { id: "cleaning", src: "/photos/warm-pair-sm.jpg" },
+  { id: "fillings", src: "/photos/curing-sm.jpg" },
+  { id: "extractions", src: "/photos/warm-room-sm.jpg" },
+  { id: "root-canal", src: "/photos/clip-2-sm.jpg" },
+  { id: "dentures", src: "/photos/clip-3-sm.jpg" },
+  { id: "children", src: "/photos/pink-sm.jpg" },
 ];
 
 /* ==================================================================
@@ -49,14 +49,14 @@ export default function Services() {
         <h2 id="services-h" className="f-head text-[clamp(3rem,8vw,7.4rem)] font-black uppercase leading-[0.85] tracking-[-0.04em]">
           {TITLE}
         </h2>
-        <Button href="/treatments" variant="sage">
+        <Button href="/care" variant="sage">
           All treatments
         </Button>
       </div>
       <ul className="mt-12">
         {items.map(({ id, t, src }) => (
           <li key={id}>
-            <Link href={`/treatments#${id}`} className="group block transition-colors duration-300 hover:bg-foreground hover:text-[#fbf7f0] focus-visible:bg-foreground focus-visible:text-[#fbf7f0]">
+            <Link href={`/care#${id}`} className="group block transition-colors duration-300 hover:bg-foreground hover:text-[#fbf7f0] focus-visible:bg-foreground focus-visible:text-[#fbf7f0]">
               <span className="wrap grid items-center gap-x-8 py-5 lg:grid-cols-[1fr_auto_minmax(0,20rem)]">
                 <span className="f-head text-[clamp(1.8rem,4.4vw,3.8rem)] font-black uppercase leading-[0.95] tracking-[-0.03em] transition-transform duration-500 ease-site group-hover:translate-x-4">{t.name}</span>
                 <span aria-hidden="true" className="relative hidden h-20 w-28 scale-50 overflow-hidden opacity-0 transition-[opacity,transform] duration-500 ease-site group-hover:scale-100 group-hover:opacity-100 lg:block">

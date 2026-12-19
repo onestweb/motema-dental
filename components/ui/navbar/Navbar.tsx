@@ -30,7 +30,7 @@ import { useNavbar } from "./useNavbar";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const CTA = { label: "Request a visit", href: "/contact#book" };
+const CTA = { label: "Request a visit", href: "/tonight#book" };
 
 /* ==================================================================
    2. NAVBAR
@@ -48,7 +48,7 @@ export default function Navbar() {
               <Logo tone={clear || nav.menuOpen ? "light" : "dark"} />
             </Link>
             <ul className="hidden items-center gap-8 lg:flex">
-              {NAV_LINKS.filter((l) => l.href !== "/").map((l) => (
+              {NAV_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} onClick={(e) => nav.go(e, l.href)} aria-current={nav.current(l.href)} className="relative py-3 text-[16px] font-medium">
                     {l.label}

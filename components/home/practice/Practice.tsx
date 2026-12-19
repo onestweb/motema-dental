@@ -61,7 +61,7 @@ export default function Practice() {
         <div>
           <p className="max-w-lg text-[18px] leading-[1.6]">{TEXT}</p>
           <div className="mt-8">
-            <Button href="/treatments" variant="ghost">
+            <Button href="/care" variant="ghost">
               Treatments
             </Button>
           </div>

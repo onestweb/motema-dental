@@ -32,7 +32,7 @@ export default function NotFound() {
             <Button href="/" variant="sage">
               Back home
             </Button>
-            <Button href="/contact" variant="light">
+            <Button href="/tonight" variant="light">
               Contact the practice
             </Button>
           </div>
@@ -48,7 +48,7 @@ export default function NotFound() {
           </ul>
         </div>
         <div className="relative">
-          <Photo src="/photos/surgery-room-team.jpg" alt="The treatment room, ready for the next patient" position="40% 50%" className="aspect-[4/5]" sizes="(min-width:768px) 35vw, 100vw" />
+          <Photo src="/photos/teal-room.jpg" alt="The treatment room, ready for the next patient" position="40% 50%" className="aspect-[4/5]" sizes="(min-width:768px) 35vw, 100vw" />
           <Mark className="absolute -bottom-6 -left-4 h-32 w-auto md:h-40" line="#ffffff" diag="var(--on-dark)" heavy />
         </div>
       </div>

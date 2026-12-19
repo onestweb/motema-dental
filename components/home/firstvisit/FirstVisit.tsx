@@ -67,7 +67,7 @@ export default function FirstVisit() {
           ))}
         </ol>
         <div className="mt-14">
-          <Button href="/contact" size="lg">
+          <Button href="/tonight" size="lg">
             Book an evening visit
           </Button>
         </div>

@@ -22,7 +22,7 @@ import { SITE, whatsappHref } from "@/components/ui/site";
 type Props = { title?: string; text?: string; photo?: { src: string; alt: string; pos?: string } };
 
 const WORD = "MOTEMA";
-const PICS = ["/photos/clip-1.jpg", "/photos/dentist-loupes.jpg", "/photos/hygienist-explaining.jpg", "/photos/surgery-room-team.jpg", "/photos/smile-photo.jpg", "/photos/patient-chair-view.jpg"];
+const PICS = ["/photos/clip-1.jpg", "/photos/curing.jpg", "/photos/warm-pair.jpg", "/photos/teal-room.jpg", "/photos/pink.jpg", "/photos/warm-room.jpg"];
 
 export default function BookingBand({ title = "See you after work.", text = "Weekdays until 8 PM and on weekends. Call, WhatsApp or send a request." }: Props) {
   const ref = useRef<HTMLElement | null>(null);

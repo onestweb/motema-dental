@@ -3,7 +3,7 @@
    CONFIRM with the practice before launch. */
 
 import type { Metadata } from "next";
-import PageHero from "@/components/page/PageHero";
+import SkyHero from "@/components/inner/SkyHero";
 import Reveal from "@/components/ui/reveal/Reveal";
 import { SITE } from "@/components/ui/site";
 
@@ -20,11 +20,7 @@ const POINTS = [
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero
-        title="Your details, kept simple"
-        text={`How ${SITE.name} handles what you share through this website, explained as plainly as everything else.`}
-        photo={{ src: "/photos/hygienist-explaining.jpg", alt: "A patient and the dental team talking in the treatment room", pos: "40% 40%" }}
-      />
+      <SkyHero title="Your|details" text={`How ${SITE.name} handles what you share through this website, explained as plainly as everything else.`} photo={{ src: "/photos/warm-pair.jpg", alt: "Two dentists treating a patient", pos: "50% 40%" }} />
       <Reveal id="policy" labelledBy="policy-h" className="py-[clamp(4rem,9vw,7rem)]">
         <div className="wrap">
           <h2 id="policy-h" className="sr-only">

@@ -30,9 +30,9 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 const TITLE = "Why Reitzpark comes here";
 const REASONS = [
   { title: "Late on weekdays", text: "Until 8 PM, so nobody has to leave work early.", src: "/photos/clip-1.jpg" },
-  { title: "Open on weekends", text: "Saturdays and Sundays too, for families and shift workers.", src: "/photos/patient-chair-view.jpg" },
-  { title: "In the neighbourhood", text: "10 Constantia Street, a short drive for anyone in Reitzpark.", src: "/photos/surgery-room-team.jpg" },
-  { title: "Sore tooth? Call us", text: "We see emergencies in the evening and at weekends whenever we can.", src: "/photos/dentist-loupes.jpg" },
+  { title: "Open on weekends", text: "Saturdays and Sundays too, for families and shift workers.", src: "/photos/warm-room.jpg" },
+  { title: "In the neighbourhood", text: "10 Constantia Street, a short drive for anyone in Reitzpark.", src: "/photos/teal-room.jpg" },
+  { title: "Sore tooth? Call us", text: "We see emergencies in the evening and at weekends whenever we can.", src: "/photos/curing.jpg" },
 ];
 const DESKTOP = "(min-width: 1024px) and (min-height: 680px)";
 

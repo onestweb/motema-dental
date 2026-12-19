@@ -43,7 +43,7 @@ const ANSWERS: Record<string, string> = {
   kids: "Yes, we see children. Short, friendly first visits get them used to the chair. Bring them by their first birthday or soon after the first tooth.",
   first: "At your first visit we ask about your health, check your teeth and gums, take X-rays only if we need a closer look, then explain what we found and what it costs.",
   queue: "Booking ahead is best, so the dentist has time to explain everything. For a sore tooth, call and we'll see you as soon as we can.",
-  phone: `Our number is ${SITE.phone.display}. You can also WhatsApp us, or send a request on the contact page.`,
+  phone: `Our number is ${SITE.phone.display}. You can also WhatsApp us, or send a request on the Tonight page.`,
   advice: "I can't give medical advice in this chat. The best next step is a check-up, so the dentist can look properly. Want me to help you book?",
   unknown: "That isn't on our website, so I'd rather not guess. The team will answer you properly on WhatsApp.",
   hi: "Hello! Ask me about our hours, where we are, treatments or your first visit, or I can help you book a time.",

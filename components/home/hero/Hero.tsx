@@ -72,7 +72,7 @@ export default function Hero() {
             {TEXT}
           </p>
           <div data-up className="mt-7">
-            <Button href="/contact" size="lg">
+            <Button href="/tonight" size="lg">
               Book tonight
             </Button>
           </div>
