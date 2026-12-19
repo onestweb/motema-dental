@@ -46,7 +46,7 @@ export default function Dentist() {
   });
 
   return (
-    <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="py-[clamp(5rem,10vw,8rem)]">
+    <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="py-section">
       <div className="wrap grid gap-10 lg:grid-cols-[auto_1fr_0.8fr] lg:items-end lg:gap-14">
         <svg viewBox="0 14 126 112" className="h-[clamp(7rem,14vw,12rem)] w-auto" aria-hidden="true">
           <rect data-bar x="6" y="20" width="26" height="100" rx="3" fill="var(--brand)" />

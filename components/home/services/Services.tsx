@@ -44,7 +44,7 @@ export default function Services() {
   const items = ROWS.map((r) => ({ ...r, t: TREATMENTS.find((t) => t.id === r.id)! })).filter((r) => r.t);
 
   return (
-    <section id="services" aria-labelledby="services-h" className="bg-surface py-[clamp(5rem,10vw,8rem)]">
+    <section id="services" aria-labelledby="services-h" className="bg-surface py-section">
       <div className="wrap flex flex-wrap items-end justify-between gap-6">
         <h2 id="services-h" className="f-head text-[clamp(3rem,8vw,7.4rem)] font-black uppercase leading-[0.85] tracking-[-0.04em]">
           {TITLE}

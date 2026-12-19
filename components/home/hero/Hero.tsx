@@ -78,7 +78,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <h1 id="hero-heading" className="f-head absolute inset-x-0 bottom-0 px-[var(--gutter)] pb-[clamp(1rem,3vw,2.5rem)] text-[clamp(3.6rem,13.4vw,13rem)] font-black uppercase leading-[0.82] tracking-[-0.045em]">
+        <h1 id="hero-heading" className="f-head absolute inset-x-0 bottom-0 px-[var(--gutter)] pb-[clamp(1rem,3vw,2.5rem)] text-[clamp(3rem,13.4vw,13rem)] font-black uppercase leading-[0.82] tracking-[-0.045em]">
           {LINES.map((l, i) => (
             <span key={l} className="block overflow-hidden">
               <span data-line className={`block ${i === 1 ? "text-accent" : ""}`}>

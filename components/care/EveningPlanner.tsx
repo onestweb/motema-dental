@@ -48,7 +48,7 @@ export default function EveningPlanner() {
   const pct = (m: number) => ((m - START) / (CLOSE - START)) * 100;
 
   return (
-    <section ref={ref} id="planner" aria-labelledby="plan-h" className="py-[clamp(4rem,9vw,7rem)]">
+    <section ref={ref} id="planner" aria-labelledby="plan-h" className="py-section">
       <div className="wrap">
         <h2 id="plan-h" className="text-[clamp(2.4rem,5vw,4.6rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em]">
           What fits after work

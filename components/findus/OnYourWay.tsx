@@ -59,7 +59,7 @@ export default function OnYourWay() {
               {open && <p className="text-[16px] font-bold">{open.line}</p>}
             </div>
             <div className="bg-brand p-6 text-white">
-              <p className="text-[15px] font-bold uppercase text-[var(--on-dark)]">After 8 PM</p>
+              <p className="text-[15px] font-bold uppercase text-white">After 8 PM</p>
               <p className="mt-2 text-[18px]">{SITE.holidays}</p>
             </div>
           </div>

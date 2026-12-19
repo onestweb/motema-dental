@@ -63,7 +63,7 @@ export default function Why() {
 
   return (
     <section ref={ref} id="why" aria-labelledby="why-h" className="overflow-hidden bg-brand text-[#fbf7f0]">
-      <div data-stage className="relative py-[clamp(5rem,10vw,7rem)] lg:h-svh lg:py-0">
+      <div data-stage className="relative py-section lg:h-svh lg:py-0">
         <h2 id="why-h" className="wrap f-head text-[clamp(2.4rem,5vw,4.6rem)] font-black uppercase leading-[0.9] tracking-[-0.03em] lg:absolute lg:left-0 lg:top-28">
           {TITLE}
         </h2>

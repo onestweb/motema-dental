@@ -72,7 +72,7 @@ export default function EveningBooking() {
   };
 
   return (
-    <section id="contact" aria-labelledby="eve-h" className="py-[clamp(4rem,9vw,7rem)]">
+    <section id="contact" aria-labelledby="eve-h" className="py-section">
       <span id="book" className="block scroll-mt-28" />
       <div className="wrap">
         <h2 id="eve-h" className="text-[clamp(2.4rem,5vw,4.6rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em]">

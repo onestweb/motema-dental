@@ -23,7 +23,7 @@ export default function QuickFire({ id, title, items }: Props) {
     root.querySelectorAll<HTMLElement>("[data-q]").forEach((q) => gsap.fromTo(q, { opacity: 0.25 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: q, start: "top 80%", end: "top 50%", scrub: true } }));
   });
   return (
-    <section ref={ref} id={id} aria-labelledby={`${id}-h`} className="bg-surface py-[clamp(4rem,9vw,7rem)]">
+    <section ref={ref} id={id} aria-labelledby={`${id}-h`} className="bg-surface py-section">
       <div className="wrap grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
         <h2 id={`${id}-h`} className="text-[clamp(2.2rem,4.4vw,4rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em] lg:sticky lg:top-28 lg:self-start">
           {title}

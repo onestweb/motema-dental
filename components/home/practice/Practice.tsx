@@ -29,7 +29,7 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "A dentist that keeps your hours";
+const TITLE = "Your hours, not ours";
 const HOURS = [
   { time: "8 AM", line: "Before work, a quick check-up.", bg: "#efe4d2", fg: "#1d2420" },
   { time: "1 PM", line: "A filling in your lunch hour.", bg: "#e5822b", fg: "#1d2420" },

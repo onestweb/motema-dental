@@ -68,10 +68,10 @@ export default function DayDial() {
   const late = open !== null && close !== null && close > 17 * 60 ? Math.max(open, 17 * 60) : null;
 
   return (
-    <section ref={ref} id="hours" aria-labelledby="dial-h" className="bg-header-background py-[clamp(4rem,9vw,7rem)] text-[var(--header-foreground)]">
+    <section ref={ref} id="hours" aria-labelledby="dial-h" className="bg-header-background py-section text-[var(--header-foreground)]">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
         <div>
-          <h2 id="dial-h" className="text-[clamp(2.4rem,5vw,4.6rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em]">
+          <h2 id="dial-h" className="text-[clamp(2.2rem,3.8vw,3.6rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em]">
             Seven days,
             <br />
             <span className="text-accent">late on weekdays</span>
