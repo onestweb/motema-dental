@@ -59,8 +59,8 @@
 }
 
 @layer base {
-  html { font-family: var(--font-body-face), sans-serif; scroll-behavior: auto; }
-  body { background: var(--background); color: var(--foreground); font-size: 17px; line-height: 1.6; }
+  html { overflow-x: clip; font-family: var(--font-body-face), sans-serif; scroll-behavior: auto; }
+  body { overflow-x: clip; background: var(--background); color: var(--foreground); font-size: 17px; line-height: 1.6; }
   h1, h2, h3, h4 { font-family: var(--font-heading-face), sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
   :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
   ::selection { background: var(--accent); color: var(--foreground); }
