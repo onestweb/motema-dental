@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Figtree } from "next/font/google";
+import AskSite from "@/components/ask/AskSite";
 import Footer from "@/components/ui/footer/Footer";
-import Assistant from "@/components/ui/assistant/Assistant";
 import HashSettle from "@/components/ui/motion/HashSettle";
 import { SmoothScroll } from "@/components/ui/motion/motion";
 import Navbar from "@/components/ui/navbar/Navbar";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#1d2420" };
 
 /* Every page: smooth scroll, navbar, the page in <main>, footer and the
-   "Ask us anything" assistant (which carries the WhatsApp hand-off). */
+   Ask button (instant answers, with the hand-off to WhatsApp). */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-ZA" className={`${headingFont.variable} ${bodyFont.variable} h-full antialiased`}>
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <Assistant />
+        <AskSite />
       </body>
     </html>
   );
