@@ -33,8 +33,8 @@ import { TOOTH_CHEVRON, TOOTH_LEFT, TOOTH_RIGHT } from "@/components/ui/brand/Lo
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const LINES = ["Open", "after work."];
-const TEXT = "Your Reitzpark dentist at 10 Constantia Street. Weekdays until 8 PM, and open on weekends.";
+const LINES = ["Dentistry", "around your day."];
+const TEXT = "A dental practice at 10 Constantia Street, Reitzpark. Tell us which times suit you, and the practice will confirm what is available.";
 const VIDEO = { src: "/video/hero.mp4", poster: "/video/hero-poster.jpg", label: "An empty treatment room in the evening, with a clock on the wall" };
 
 /* ==================================================================
@@ -77,13 +77,13 @@ export default function Hero() {
               {TEXT}
             </p>
             <div data-up className="mt-7">
-              <Button href="/tonight" size="lg">
-                Book tonight
+              <Button href="/#book" size="lg">
+                Book an Appointment
               </Button>
             </div>
           </div>
 
-          <h1 id="hero-heading" className="f-head mt-auto pt-6 text-[clamp(3rem,min(13.4vw,23svh),13rem)] font-black uppercase leading-[0.82] tracking-[-0.045em]">
+          <h1 id="hero-heading" className="f-head mt-auto pt-6 text-[clamp(3rem,min(13.4vw,17svh),13rem)] lg:text-[min(9.8vw,20svh,13rem)] font-black uppercase leading-[0.82] tracking-[-0.045em]">
             {LINES.map((l, i) => (
               <span key={l} className="block overflow-hidden">
                 <span data-line className={`block ${i === 1 ? "text-accent" : ""}`}>

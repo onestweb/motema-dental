@@ -6,8 +6,8 @@
    Rendered once in app/layout.tsx.
 
    One bar (the top strip was removed at the client's request): the
-   tooth-N wordmark, plain links in the body font with a sage dot
-   under the current one, and "Request a visit". See-through over the
+   logo, plain links in the body font with a sage dot
+   under the current one, and "Book Appointment". See-through over the
    teal hero on every page, solid white once the hero has scrolled
    away. The phone number lives in the hero, the phone menu and the
    footer.
@@ -16,24 +16,19 @@
    from behind a mask, with the phone number and address at the foot.
 
    Sections in this file:
-     1. CONTENT
-     2. NAVBAR
-     3. OVERLAY (phone menu)
+     1. NAVBAR
+     2. OVERLAY (phone menu)
    ================================================================== */
 
 import Link from "next/link";
 import Button from "@/components/buttons/Button";
 import { Logo } from "@/components/ui/brand/Logo";
-import { NAV_LINKS, SITE } from "@/components/ui/site";
+import DemoBar from "@/components/ui/demo/DemoBar";
+import { CTA, NAV_LINKS, SITE } from "@/components/ui/site";
 import { useNavbar } from "./useNavbar";
 
 /* ==================================================================
-   1. CONTENT
-   ================================================================== */
-const CTA = { label: "Request a visit", href: "/tonight#book" };
-
-/* ==================================================================
-   2. NAVBAR
+   1. NAVBAR
    ================================================================== */
 export default function Navbar() {
   const nav = useNavbar({ transparentOverHero: true, compactAt: 40, hideOnScroll: true });
@@ -42,6 +37,7 @@ export default function Navbar() {
   return (
     <>
       <header className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-site ${nav.hidden ? "-translate-y-full" : ""}`}>
+        <DemoBar />
         <div className={`transition-colors duration-500 ease-site ${clear ? "bg-transparent text-white" : "bg-white text-foreground"} ${nav.menuOpen ? "!bg-transparent !text-white" : ""}`}>
           <nav aria-label="Main" className="wrap flex h-20 items-center justify-between gap-6">
             <Link href="/" onClick={(e) => nav.go(e, "/")} className="relative z-10 inline-flex min-h-12 items-center text-[30px] leading-none" aria-label="Dr BA Motema Inc, home">
@@ -82,7 +78,7 @@ export default function Navbar() {
 }
 
 /* ==================================================================
-   3. OVERLAY (phone menu)
+   2. OVERLAY (phone menu)
    ================================================================== */
 function Overlay({ open, go, current }: { open: boolean; go: ReturnType<typeof useNavbar>["go"]; current: ReturnType<typeof useNavbar>["current"] }) {
   return (

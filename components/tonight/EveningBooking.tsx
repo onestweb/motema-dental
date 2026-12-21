@@ -27,7 +27,7 @@ import { openWhatsApp } from "@/lib/wa";
    1. CONTENT
    ================================================================== */
 type Day = ReturnType<typeof nextOpenDays>[number];
-const REASONS = ["Check-up", "Toothache", "Broken tooth", "Filling", "Extraction", "Cleaning", "Something else"];
+const REASONS = ["Check-up", "Assessment, not sure what I need", "Toothache", "Broken tooth", "Cleaning", "Something else"];
 const WEEKDAY: Record<string, number> = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
 const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 const hh = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:00`;
@@ -67,7 +67,7 @@ export default function EveningBooking() {
     if (v("phone").replace(/\D/g, "").length < 9) return setErr("Please add a number we can reach you on.");
     if (!f.get("consent")) return setErr("Please tick the box so we may use your details to reply.");
     setErr("");
-    openWhatsApp([`Hi ${SITE.name}, I'd like to book: ${summary}.`, `Name: ${v("name")}`, `Number: ${v("phone")}`, v("note") && `Note: ${v("note")}`]);
+    openWhatsApp([`Hi ${SITE.name}, I'd like to request an appointment: ${summary}.`, `Name: ${v("name")}`, `Number: ${v("phone")}`, v("note") && `Note: ${v("note")}`]);
     setSent(true);
   };
 
@@ -76,12 +76,12 @@ export default function EveningBooking() {
       <span id="book" className="block scroll-mt-28" />
       <div className="wrap">
         <h2 id="eve-h" className="text-[clamp(2.4rem,5vw,4.6rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em]">
-          Pick your time
+          Ask for a time
         </h2>
         {sent ? (
           <div className="mt-10 bg-surface p-8 sm:p-12" role="status">
             <p className="text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-[1.1]">WhatsApp is opening with your request.</p>
-            <p className="mt-4 text-[18px]">Tap send, and the practice will confirm your time.</p>
+            <p className="mt-4 text-[18px]">Tap send, and the practice will reply to confirm what is available.</p>
             <button type="button" onClick={() => setSent(false)} className="mt-6 min-h-11 font-bold text-brand underline underline-offset-4">
               Change it
             </button>

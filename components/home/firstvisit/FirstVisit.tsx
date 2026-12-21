@@ -1,15 +1,13 @@
 "use client";
 
 /* ==================================================================
-   06 YOUR FIRST VISIT
+   YOUR FIRST VISIT
    ------------------------------------------------------------------
    <FirstVisit />  id="first-visit"
 
-   An evening visit, by the clock. The four steps are told as one
-   after-work visit, each with its time set huge in sunset orange on
-   the ink ground: you call at 17:30, arrive at 17:50, sit down at
-   18:00, and are home by 18:45. As each step scrolls in, its time
-   counts up to the minute. The times are an example, not a booking.
+   Four steps on the night ground, each led by one huge orange word
+   (Ask, Talk, Look, Plan) that rises out of its line as the step
+   scrolls in, with the explanation beside it.
    Client reference: kopp "Scroll animations" and Better Off Studio
    bold type.
 
@@ -26,10 +24,9 @@ import { VISIT_STEPS } from "@/lib/content";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "A first visit after work";
-const NOTE = "An example evening. Book the time that suits you.";
-const TIMES = [17 * 60 + 30, 17 * 60 + 50, 18 * 60, 18 * 60 + 45];
-const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(Math.round(m) % 60).padStart(2, "0")}`;
+const TITLE = "Your first visit";
+const NOTE = "Four steps, from your request to a plan.";
+const WORDS = ["Ask", "Talk", "Look", "Plan"];
 
 /* ==================================================================
    2. SECTION
@@ -38,9 +35,8 @@ export default function FirstVisit() {
   const ref = useRef<HTMLElement | null>(null);
 
   useGsap(ref, (root) => {
-    root.querySelectorAll<HTMLElement>("[data-clock]").forEach((el, i) => {
-      const o = { m: TIMES[i] - 50 };
-      gsap.to(o, { m: TIMES[i], duration: 1.2, ease: "power3.out", onUpdate: () => (el.textContent = hhmm(o.m)), scrollTrigger: { trigger: el, start: "top 85%", once: true } });
+    root.querySelectorAll<HTMLElement>("[data-big]").forEach((el) => {
+      gsap.from(el.firstElementChild, { yPercent: 100, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%", once: true } });
     });
   });
 
@@ -56,8 +52,8 @@ export default function FirstVisit() {
         <ol className="mt-14 grid gap-12">
           {VISIT_STEPS.map((s, i) => (
             <li key={s.title} className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:items-center md:gap-12">
-              <p data-clock aria-label={hhmm(TIMES[i])} className="f-head text-[clamp(4.4rem,12vw,11rem)] font-black leading-[0.82] tracking-[-0.05em] text-accent tnum">
-                {hhmm(TIMES[i])}
+              <p data-big aria-hidden="true" className="f-head overflow-hidden text-[clamp(4.4rem,12vw,11rem)] font-black leading-[0.82] tracking-[-0.05em] uppercase text-accent">
+                <span className="block pb-[0.06em]">{WORDS[i]}</span>
               </p>
               <div>
                 <h3 className="f-head text-[clamp(1.6rem,2.6vw,2.3rem)] font-extrabold uppercase leading-[0.95]">{s.title}</h3>
@@ -67,8 +63,8 @@ export default function FirstVisit() {
           ))}
         </ol>
         <div className="mt-14">
-          <Button href="/tonight" size="lg">
-            Book an evening visit
+          <Button href="/#book" size="lg">
+            Request a time
           </Button>
         </div>
       </div>

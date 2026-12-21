@@ -26,7 +26,7 @@ import { copyright, scrollToTop, useYear } from "./footerTools";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const ABOUT = "Your Reitzpark dentist at 10 Constantia Street, open late and on weekends.";
+const ABOUT = "A dental practice at 10 Constantia Street, Reitzpark, for people with full days.";
 
 /* ==================================================================
    2. FOOTER
@@ -38,7 +38,7 @@ export default function Footer() {
   const hours = [
     { d: "Monday to Friday", h: WEEK[0].closed ? "Closed" : `${WEEK[0].open} to ${WEEK[0].close}` },
     { d: "Saturday", h: WEEK[5].closed ? "Closed" : `${WEEK[5].open} to ${WEEK[5].close}` },
-    { d: "Sunday and public holidays", h: "Closed" },
+    { d: "Sunday", h: WEEK[6].closed ? "Closed" : `${WEEK[6].open} to ${WEEK[6].close}` },
   ];
   return (
     <footer className="bg-surface text-foreground">

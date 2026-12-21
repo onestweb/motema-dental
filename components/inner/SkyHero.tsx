@@ -11,7 +11,8 @@
    The title is set big in Outfit, the live Welkom time ticks beside it
    with the practice's open line, and a photograph sits in a tall
    window that slides up. The page works the same with no script; it
-   simply starts in the daytime colours.
+   simply starts in the daytime colours. It has no id="hero", because
+   the see-through navbar (white text) would vanish on the light skies.
    ================================================================== */
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -60,7 +61,7 @@ export default function SkyHero({ title, text, photo, children }: Props) {
   });
 
   return (
-    <section ref={ref} id="hero" aria-labelledby="page-h" className="pb-[clamp(3rem,6vw,5rem)] pt-32 transition-colors duration-1000 lg:pt-36" style={{ background: sky.bg, color: sky.fg }}>
+    <section ref={ref} id="page-top" aria-labelledby="page-h" className="pb-[clamp(3rem,6vw,5rem)] pt-32 transition-colors duration-1000 lg:pt-36" style={{ background: sky.bg, color: sky.fg }}>
       <div className="wrap grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-14">
         <div>
           <p data-up className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[17px] font-semibold" aria-live="polite">
