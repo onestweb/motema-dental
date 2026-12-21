@@ -7,6 +7,7 @@ import QuickFire from "@/components/findus/QuickFire";
 import BookingBand from "@/components/home/booking/BookingBand";
 import SkyHero from "@/components/inner/SkyHero";
 import { TREATMENT_FAQ } from "@/lib/content";
+import BeforeAfter from "@/components/samples/BeforeAfter";
 
 export const metadata: Metadata = {
   title: "Treatments",
@@ -22,6 +23,7 @@ export default function TreatmentsPage() {
         photo={{ src: "/photos/curing.jpg", alt: "A dentist setting a filling with a curing light", pos: "50% 40%" }}
       />
       <TreatmentBoard />
+      <BeforeAfter start={2} />
       <QuickFire id="treatment-questions" title="About treatment" items={TREATMENT_FAQ} />
       <BookingBand title="Not sure what to ask for?" text="Ask for an assessment. The dentist examines you first and then explains the options." />
     </>

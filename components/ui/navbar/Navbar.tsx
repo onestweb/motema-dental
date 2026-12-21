@@ -23,7 +23,6 @@
 import Link from "next/link";
 import Button from "@/components/buttons/Button";
 import { Logo } from "@/components/ui/brand/Logo";
-import DemoBar from "@/components/ui/demo/DemoBar";
 import { CTA, NAV_LINKS, SITE } from "@/components/ui/site";
 import { useNavbar } from "./useNavbar";
 
@@ -37,7 +36,6 @@ export default function Navbar() {
   return (
     <>
       <header className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-site ${nav.hidden ? "-translate-y-full" : ""}`}>
-        <DemoBar />
         <div className={`transition-colors duration-500 ease-site ${clear ? "bg-transparent text-white" : "bg-white text-foreground"} ${nav.menuOpen ? "!bg-transparent !text-white" : ""}`}>
           <nav aria-label="Main" className="wrap flex h-20 items-center justify-between gap-6">
             <Link href="/" onClick={(e) => nav.go(e, "/")} className="relative z-10 inline-flex min-h-12 items-center text-[30px] leading-none" aria-label="Dr BA Motema Inc, home">
