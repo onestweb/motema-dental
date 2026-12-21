@@ -24,6 +24,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 import { SITE } from "@/components/ui/site";
+import { TOOTH_CHEVRON, TOOTH_LEFT, TOOTH_RIGHT } from "@/components/ui/brand/Logo";
 
 /* ==================================================================
    1. CONTENT
@@ -49,9 +50,9 @@ export default function Dentist() {
     <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="py-section">
       <div className="wrap grid gap-10 lg:grid-cols-[auto_1fr_0.8fr] lg:items-end lg:gap-14">
         <svg viewBox="0 14 126 112" className="h-[clamp(7rem,14vw,12rem)] w-auto" aria-hidden="true">
-          <rect data-bar x="6" y="20" width="26" height="100" rx="3" fill="var(--brand)" />
-          <rect data-bar x="94" y="20" width="26" height="100" rx="3" fill="var(--brand)" />
-          <polygon data-chev points="32,20 63,72 94,20 94,52 63,104 32,52" fill="var(--accent)" />
+          <path data-bar d={TOOTH_LEFT} fill="var(--brand)" />
+          <path data-bar d={TOOTH_RIGHT} fill="var(--brand)" />
+          <path data-chev d={TOOTH_CHEVRON} fill="var(--accent)" />
         </svg>
         <div>
           <h2 id="dentist-h" data-up className="f-head text-[clamp(3rem,7vw,6.6rem)] font-black uppercase leading-[0.86] tracking-[-0.04em]">

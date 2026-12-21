@@ -9,7 +9,8 @@
    from the bottom like a loading bar (green uprights, then the orange
    chevron); the M then slides up and away and the practice's evening
    film runs edge to edge: an empty treatment room with its wall clock.
-   Across the bottom, massive bold capitals: OPEN AFTER WORK. Above
+   Across the bottom, massive bold capitals (sized to the screen's
+   width and height, so they never run into the booking button): OPEN AFTER WORK. Above
    them, a live line says whether the practice is open right now and
    until when. A square orange block invites tonight's booking.
    On scroll the whole hero shrinks into a card.
@@ -27,6 +28,7 @@ import { useRef } from "react";
 import Button from "@/components/buttons/Button";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
 import { useOpenState } from "@/components/ui/openstatus/useOpenState";
+import { TOOTH_CHEVRON, TOOTH_LEFT, TOOTH_RIGHT } from "@/components/ui/brand/Logo";
 
 /* ==================================================================
    1. CONTENT
@@ -61,40 +63,44 @@ export default function Hero() {
         <img src={VIDEO.poster} alt={VIDEO.label} className="absolute inset-0 hidden size-full object-cover motion-reduce:block" />
         <div aria-hidden="true" className="absolute inset-0 bg-[rgba(29,36,32,.45)]" />
 
-        <div className="absolute inset-x-0 top-[22%] px-[var(--gutter)] sm:top-1/4">
-          {open && (
-            <p data-up className="f-head inline-flex items-center gap-3 bg-[#fbf7f0] px-4 py-2 text-[15px] font-bold uppercase text-foreground">
-              <span className={`size-2.5 ${open.open ? "bg-brand" : "bg-accent"}`} aria-hidden="true" />
-              {open.line}
+        {/* The intro sits under the header and the big words stand on the floor; as a column they can
+            never overlap, and the words size to the screen's height as well as its width. */}
+        <div className="absolute inset-0 flex flex-col px-[var(--gutter)] pb-[clamp(1rem,3vw,2.5rem)] pt-[max(6.5rem,18svh)]">
+          <div>
+            {open && (
+              <p data-up className="f-head inline-flex items-center gap-3 bg-[#fbf7f0] px-4 py-2 text-[15px] font-bold uppercase text-foreground">
+                <span className={`size-2.5 ${open.open ? "bg-brand" : "bg-accent"}`} aria-hidden="true" />
+                {open.line}
+              </p>
+            )}
+            <p data-up className="mt-5 max-w-md text-[clamp(1rem,1.5vw,1.2rem)] text-[#fbf7f0]/90">
+              {TEXT}
             </p>
-          )}
-          <p data-up className="mt-5 max-w-md text-[clamp(1rem,1.5vw,1.2rem)] text-[#fbf7f0]/90">
-            {TEXT}
-          </p>
-          <div data-up className="mt-7">
-            <Button href="/tonight" size="lg">
-              Book tonight
-            </Button>
+            <div data-up className="mt-7">
+              <Button href="/tonight" size="lg">
+                Book tonight
+              </Button>
+            </div>
           </div>
-        </div>
 
-        <h1 id="hero-heading" className="f-head absolute inset-x-0 bottom-0 px-[var(--gutter)] pb-[clamp(1rem,3vw,2.5rem)] text-[clamp(3rem,13.4vw,13rem)] font-black uppercase leading-[0.82] tracking-[-0.045em]">
-          {LINES.map((l, i) => (
-            <span key={l} className="block overflow-hidden">
-              <span data-line className={`block ${i === 1 ? "text-accent" : ""}`}>
-                {l}
+          <h1 id="hero-heading" className="f-head mt-auto pt-6 text-[clamp(3rem,min(13.4vw,23svh),13rem)] font-black uppercase leading-[0.82] tracking-[-0.045em]">
+            {LINES.map((l, i) => (
+              <span key={l} className="block overflow-hidden">
+                <span data-line className={`block ${i === 1 ? "text-accent" : ""}`}>
+                  {l}
+                </span>
               </span>
-            </span>
-          ))}
-        </h1>
+            ))}
+          </h1>
+        </div>
       </div>
 
       {/* The M filling up like a loading bar */}
       <div data-curtain aria-hidden="true" className="curtain absolute inset-0 z-[60] grid place-items-center bg-foreground motion-reduce:hidden">
         <svg viewBox="0 14 126 112" className="h-[clamp(6rem,14vw,9rem)] w-auto">
-          <rect data-up-bar x="6" y="20" width="26" height="100" rx="3" fill="#5fbf84" />
-          <rect data-up-bar x="94" y="20" width="26" height="100" rx="3" fill="#5fbf84" />
-          <polygon data-chev points="32,20 63,72 94,20 94,52 63,104 32,52" fill="var(--accent)" />
+          <path data-up-bar d={TOOTH_LEFT} fill="#5fbf84" />
+          <path data-up-bar d={TOOTH_RIGHT} fill="#5fbf84" />
+          <path data-chev d={TOOTH_CHEVRON} fill="var(--accent)" />
         </svg>
       </div>
     </section>
