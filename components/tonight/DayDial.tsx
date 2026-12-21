@@ -18,6 +18,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
+import { SITE } from "@/components/ui/site";
 import { salonNow, WEEK } from "@/lib/hours";
 
 /* ==================================================================
@@ -84,7 +85,7 @@ export default function DayDial() {
               </button>
             ))}
           </div>
-          <p className="mt-8 text-[17px] text-white/75">Orange marks the hours after five. Closed on public holidays.</p>
+          <p className="mt-8 text-[17px] text-white/75">Orange marks the hours after five. Opening hours are not the same as open appointments, so please ask for a time. {SITE.holidays}</p>
         </div>
         <figure className="relative mx-auto w-full max-w-[26rem]">
           <svg viewBox="0 0 300 300" className="w-full" role="img" aria-label={d.closed ? `${d.day}: closed` : `${d.day}: open ${d.open} to ${d.close}`}>

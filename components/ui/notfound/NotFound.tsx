@@ -3,10 +3,8 @@
    ------------------------------------------------------------------
    Rendered by app/not-found.tsx.
 
-   The teal stage: a plain explanation (this practice explains
-   everything, even a missing page), two buttons and the main links as
-   large rows, beside a photo of the treatment room with the tooth-N
-   set over its corner. Parts rise in on load through <Reveal>.
+   A dark stage: a plain explanation, two buttons and the main links as
+   large rows, beside a photo with the logo mark set over its corner. Parts rise in on load through <Reveal>.
    ================================================================== */
 
 import Link from "next/link";
@@ -23,7 +21,7 @@ export default function NotFound() {
       <div className="wrap grid min-h-[90svh] items-center gap-12 pb-16 pt-40 md:grid-cols-[1.2fr_0.8fr]">
         <div>
           <h1 id="nf-h" className="text-[clamp(2.6rem,6vw,5.4rem)]">
-            <SplitWords>Let us explain: no page here.</SplitWords>
+            <SplitWords>We can&rsquo;t find that page.</SplitWords>
           </h1>
           <p data-up className="mt-5 max-w-lg text-[18px] text-white/80">
             The link may be old, or the page has moved. Here&rsquo;s where you can go instead.
@@ -32,8 +30,8 @@ export default function NotFound() {
             <Button href="/" variant="sage">
               Back home
             </Button>
-            <Button href="/tonight" variant="light">
-              Contact the practice
+            <Button href="/#book" variant="light">
+              Book Appointment
             </Button>
           </div>
           <ul className="mt-12 grid gap-2">
@@ -48,7 +46,7 @@ export default function NotFound() {
           </ul>
         </div>
         <div className="relative">
-          <Photo src="/photos/teal-room.jpg" alt="The treatment room, ready for the next patient" position="40% 50%" className="aspect-[4/5]" sizes="(min-width:768px) 35vw, 100vw" />
+          <Photo src="/photos/teal-room.jpg" alt="A dental treatment room" position="40% 50%" className="aspect-[4/5]" sizes="(min-width:768px) 35vw, 100vw" />
           <Mark className="absolute -bottom-6 -left-4 h-32 w-auto md:h-40" line="#ffffff" diag="var(--on-dark)" heavy />
         </div>
       </div>

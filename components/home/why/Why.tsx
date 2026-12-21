@@ -27,12 +27,12 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Why Reitzpark comes here";
+const TITLE = "Planning a visit";
 const REASONS = [
-  { title: "Late on weekdays", text: "Until 8 PM, so nobody has to leave work early.", src: "/photos/clip-1.jpg" },
-  { title: "Open on weekends", text: "Saturdays and Sundays too, for families and shift workers.", src: "/photos/warm-room.jpg" },
-  { title: "In the neighbourhood", text: "10 Constantia Street, a short drive for anyone in Reitzpark.", src: "/photos/teal-room.jpg" },
-  { title: "Sore tooth? Call us", text: "We see emergencies in the evening and at weekends whenever we can.", src: "/photos/curing.jpg" },
+  { title: "Weekday evenings", text: "The practice is open until 8 PM on weekdays. Ask which evening appointments are free.", src: "/photos/clip-1.jpg" },
+  { title: "Weekends too", text: "Saturday and Sunday hours are shorter, so ask early for a weekend time.", src: "/photos/warm-room.jpg" },
+  { title: "In Reitzpark", text: "You will find the practice at 10 Constantia Street.", src: "/photos/teal-room.jpg" },
+  { title: "Sore tooth? Call first", text: "Describe the problem, so the practice can tell you what is possible.", src: "/photos/curing.jpg" },
 ];
 // Every size (phones, tablets, desktops); reduced motion never reaches here (useGsap)
 const ALL = "(min-width: 1px)";

@@ -28,7 +28,7 @@ import { TREATMENTS } from "@/lib/content";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "What we treat";
+const TITLE = "Treatments";
 const ROWS = [
   { id: "check-up", src: "/photos/close.jpg" },
   { id: "cleaning", src: "/photos/warm-pair.jpg" },
@@ -100,7 +100,7 @@ export default function Services() {
         <div data-up className="flex items-center gap-3">
           <button type="button" onClick={() => api.current?.step(-1)} aria-label="Previous treatment" className="grid size-12 place-items-center bg-white/10 text-[20px] transition-colors hover:bg-white/20">←</button>
           <button type="button" onClick={() => api.current?.step(1)} aria-label="Next treatment" className="grid size-12 place-items-center bg-accent text-[20px] text-foreground">→</button>
-          <Button href="/care" variant="sage">All treatments</Button>
+          <Button href="/treatments" variant="sage">All treatments</Button>
         </div>
       </div>
 
@@ -112,7 +112,7 @@ export default function Services() {
         className="relative mt-14 h-[26rem] cursor-grab touch-pan-y select-none outline-none [perspective:1200px] [transform-style:preserve-3d] active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-accent sm:h-[30rem]"
       >
         {items.map(({ id, t, src }) => (
-          <Link key={id} href={`/care#${id}`} data-card draggable={false} className="group absolute left-0 top-0 block h-full w-[min(70vw,19rem)] will-change-transform">
+          <Link key={id} href={`/treatments#${id}`} data-card draggable={false} className="group absolute left-0 top-0 block h-full w-[min(70vw,19rem)] will-change-transform">
             <span className="relative block h-[78%] overflow-hidden">
               <Image src={src} alt="" fill sizes="19rem" draggable={false} className="object-cover transition-transform duration-700 ease-site group-hover:scale-105" />
             </span>

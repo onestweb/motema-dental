@@ -29,9 +29,9 @@ import { TOOTH_CHEVRON, TOOTH_LEFT, TOOTH_RIGHT } from "@/components/ui/brand/Lo
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const BIO = "Dr Motema runs the practice at 10 Constantia Street and keeps it open after hours and on weekends, because that is when working families in Reitzpark are free."; // CONFIRM
-const FOCUS = "General dentistry, emergencies after hours, extractions and family check-ups."; // CONFIRM
-const ROOM = { src: "/photos/clip-1.jpg", alt: "The treatment room in the evening, ready for the next patient" };
+const BIO = "Dr Motema sees patients at 10 Constantia Street, Reitzpark. A visit starts with your questions and an examination, and then you go through the options together.";
+const FOCUS = "General dentistry. Qualifications and HPCSA registration will be added here from the practice's own records.";
+const ROOM = { src: "/photos/clip-1.jpg", alt: "A dental treatment room in the evening" };
 
 /* ==================================================================
    2. SECTION
@@ -65,7 +65,7 @@ export default function Dentist() {
             {BIO}
           </p>
           <p data-up className="mt-4 max-w-xl text-[17px] text-muted">
-            <span className="font-bold text-foreground">Areas of practice: </span>
+            <span className="font-bold text-foreground">Practice: </span>
             {FOCUS}
           </p>
         </div>

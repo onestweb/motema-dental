@@ -1,15 +1,19 @@
-/* Home page: the sections in order (components/home/<name>/).
-   The late hours lead, because "open after work" is the practice's
-   story; booking, hours, map and questions live on /tonight and /find-us.
-   Navbar, footer, assistant and smooth scrolling come from app/layout.tsx. */
+/* Home page: the sections in order (components/home/<name>/), then the
+   request form (#book), the opening hours (#hours), the map (#find-us)
+   and the common questions. Navbar, footer, assistant and smooth
+   scrolling come from app/layout.tsx. */
 
+import OnYourWay from "@/components/findus/OnYourWay";
+import QuickFire from "@/components/findus/QuickFire";
 import BookingBand from "@/components/home/booking/BookingBand";
-import Dentist from "@/components/home/dentist/Dentist";
 import FirstVisit from "@/components/home/firstvisit/FirstVisit";
 import Hero from "@/components/home/hero/Hero";
 import Practice from "@/components/home/practice/Practice";
 import Services from "@/components/home/services/Services";
 import Why from "@/components/home/why/Why";
+import DayDial from "@/components/tonight/DayDial";
+import EveningBooking from "@/components/tonight/EveningBooking";
+import { HOME_FAQ } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -17,9 +21,12 @@ export default function Home() {
       <Hero />
       <Practice />
       <Why />
-      <FirstVisit />
       <Services />
-      <Dentist />
+      <FirstVisit />
+      <EveningBooking />
+      <DayDial />
+      <OnYourWay />
+      <QuickFire id="questions" title="Common questions" items={HOME_FAQ} />
       <BookingBand />
     </>
   );

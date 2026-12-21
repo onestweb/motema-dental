@@ -35,14 +35,14 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Your hours, not ours";
+const TITLE = "A day at the practice";
 const HOURS = [
-  { time: "8 AM", line: "Before work, a quick check-up.", bg: "#efe4d2", fg: "#1d2420" },
-  { time: "1 PM", line: "A filling in your lunch hour.", bg: "#e5822b", fg: "#1d2420" },
-  { time: "5 PM", line: "Straight from work, still in your uniform.", bg: "#8a3b23", fg: "#fbf7f0" },
-  { time: "8 PM", line: "Last patient of the day. We're still here.", bg: "#1d2420", fg: "#fbf7f0" },
+  { time: "8 AM", line: "Weekday doors open. Ask about a time before your day gets busy.", bg: "#efe4d2", fg: "#1d2420" },
+  { time: "1 PM", line: "The middle of the day, if that is when you can get away.", bg: "#e5822b", fg: "#1d2420" },
+  { time: "5 PM", line: "Work is done. Ask for a later appointment, straight from the office.", bg: "#8a3b23", fg: "#fbf7f0" },
+  { time: "8 PM", line: "Weekday closing time. Appointment times depend on the diary.", bg: "#1d2420", fg: "#fbf7f0" },
 ];
-const TEXT = "Dr BA Motema Inc is a general dental practice at 10 Constantia Street in Reitzpark. We open early, close late on weekdays and keep the door open on weekends, so families and shift workers don't have to take a day off to see a dentist.";
+const TEXT = "Dr BA Motema Inc is a general dental practice at 10 Constantia Street in Reitzpark. The practice is open into the evening on weekdays, and on weekends. Tell us when you are free, and reception will confirm which appointment times are available.";
 
 /* ==================================================================
    2. SECTION
@@ -67,7 +67,7 @@ export default function Practice() {
         <div>
           <ScrollWords text={TEXT} className="max-w-lg text-[19px] leading-[1.6]" />
           <div className="mt-8">
-            <Button href="/care" variant="ghost">
+            <Button href="/treatments" variant="ghost">
               Treatments
             </Button>
           </div>

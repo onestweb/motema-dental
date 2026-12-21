@@ -23,8 +23,8 @@
 export const SITE = {
   name: "Dr BA Motema Inc",
   short: "Motema",
-  tagline: "Your Reitzpark dentist, open late and on weekends.",
-  description: "Dr BA Motema Inc, 10 Constantia Street, Reitzpark, Welkom. Open until 8 PM on weekdays and on weekends: check-ups, fillings, extractions and emergencies after work.",
+  tagline: "Dental appointments that fit around your day.",
+  description: "Dr BA Motema Inc, 10 Constantia Street, Reitzpark, Welkom. Dental appointments that fit around your day. See the weekly hours, the treatments and how to request a time.",
   url: "https://motema.onestweb.co.za", // CONFIRM the final domain
   verified: false, // demo: keeps search engines out until the practice approves
   street: "10 Constantia Street",
@@ -48,10 +48,10 @@ export const SITE = {
     {days: "Sat", open: "09:00", close: "17:00"},
     {days: "Sun", open: "10:00", close: "14:00"},
   ] as { days: string; open?: string; close?: string; closed?: boolean }[],
-  holidays: "Closed on public holidays. For emergencies, call and follow the message.", // CONFIRM
+  holidays: "Please call to check public holiday hours.", // CONFIRM
   dentist: {
     name: "Dr BA Motema", // CONFIRM full name
-    title: "Dentist, BDS", // CONFIRM qualification
+    title: "Dentist", // CONFIRM: add the exact qualification and HPCSA registration
   },
   credit: { label: "Website by onestweb", href: "https://onestweb.co.za" },
 };
@@ -61,17 +61,19 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "Tonight", href: "/tonight" },
-  { label: "After-hours care", href: "/care" },
-  { label: "Find us", href: "/find-us" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Treatments", href: "/treatments" },
 ] as const;
 
+/** The one main action, in the navbar, the phone menu and the pages. */
+export const CTA = { label: "Book Appointment", href: "/#book" } as const;
+
 export const FOOTER_LINKS: { label: string; href: string }[] = [
-  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "Pick your time", href: "/tonight#book" },
-  { label: "Hours, seven days", href: "/tonight#hours" },
-  { label: "What fits after work", href: "/care#planner" },
+  { label: "Opening hours", href: "/#hours" },
+  { label: "Find us", href: "/#find-us" },
+  CTA,
   { label: "Privacy", href: "/privacy" },
 ];
 
