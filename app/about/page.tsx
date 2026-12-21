@@ -5,6 +5,7 @@ import Approach from "@/components/about/Approach";
 import BookingBand from "@/components/home/booking/BookingBand";
 import Dentist from "@/components/home/dentist/Dentist";
 import SkyHero from "@/components/inner/SkyHero";
+import Team from "@/components/samples/Team";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -21,6 +22,7 @@ export default function AboutPage() {
       />
       <Approach />
       <Dentist />
+      <Team />
       <BookingBand />
     </>
   );
