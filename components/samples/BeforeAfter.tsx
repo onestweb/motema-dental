@@ -5,13 +5,15 @@
    ------------------------------------------------------------------
    <BeforeAfter />  id="before-after"
 
-   Edge to edge. The after picture fills in through five upright slats,
-   like the uprights of the M, and four square keys below switch the
-   treatment. Drawn illustrations, not patients (lib/samples.ts).
+   Edge to edge, with a divider to drag. Four square keys below switch
+   the treatment. Real cases from
+   published dental articles, not patients of this practice
+   (lib/samples.ts).
    ================================================================== */
 
 import { useState } from "react";
 import Compare from "@/components/ui/compare/Compare";
+import Credit from "@/components/ui/compare/Credit";
 import { CASES } from "@/lib/samples";
 
 export default function BeforeAfter({ start = 0 }: { start?: number }) {
@@ -25,10 +27,10 @@ export default function BeforeAfter({ start = 0 }: { start?: number }) {
         </h2>
         <div className="max-w-sm text-[17px] leading-[1.55]">
           <p className="lg:min-h-[4.7em]">{CASES[on].text}</p>
-          <p className="mt-2 text-[14px] opacity-80">Sample illustration, not a patient. Slide across to compare.</p>
+          <Credit item={CASES[on]} className="mt-2 opacity-80" />
         </div>
       </div>
-      <Compare key={CASES[on].id} item={CASES[on]} reveal="slats" rest={56} tag="!hidden" className="aspect-[4/3] sm:aspect-[2/1] lg:aspect-[21/9]" sizes="100vw" />
+      <Compare key={CASES[on].id} item={CASES[on]} className="aspect-[4/3] sm:aspect-[2/1] lg:aspect-[21/9]" sizes="100vw" />
       <ul className="grid grid-cols-2 lg:grid-cols-4">
         {CASES.map((c, i) => (
           <li key={c.id}>
