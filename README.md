@@ -48,7 +48,7 @@ Appointments are requests until reception confirms a time.
 
 ## Sample pictures
 
-The portraits in `public/samples` are free Pexels stock photos (6129652, 19963164, 5355862). The before-and-after
+The portraits in `public/samples` are free Pexels stock photos (3714743, 19963164, 5355862). The before-and-after
 photos there show real treatments from published dental cases, not patients of this practice. They were cropped and
 lined up, nothing else was changed. All four are under the CC BY 4.0 licence, so keep the credit line on the page:
 
